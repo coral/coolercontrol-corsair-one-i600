@@ -1,0 +1,23 @@
+[package]
+name = "corsair-one-i600"
+version = "0.1.0"
+edition = "2021"
+description = "CoolerControl device plugin: temperature feed for the Corsair ONE i600 cooling controller (1b1c:0d27)"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/OWNER/coolercontrol-corsair-one-i600"
+
+[dependencies]
+tonic = { version = "0.14.6", default-features = false, features = ["codegen", "server", "transport", "router"] }
+tonic-prost = "0.14.6"
+prost = "0.14.4"
+tokio = { version = "1.53", features = ["rt-multi-thread", "macros", "net", "time", "signal", "sync"] }
+tokio-stream = { version = "0.1.18", features = ["net"] }
+
+[build-dependencies]
+tonic-prost-build = "0.14.6"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+codegen-units = 1

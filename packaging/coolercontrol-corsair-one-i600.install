@@ -1,0 +1,12 @@
+post_install() {
+  systemctl try-restart coolercontrold.service 2>/dev/null || true
+  echo ">> CoolerControl restarted; the Corsair ONE i600 fans should calm down within seconds."
+}
+
+post_upgrade() {
+  post_install
+}
+
+post_remove() {
+  systemctl try-restart coolercontrold.service 2>/dev/null || true
+}

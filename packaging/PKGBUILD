@@ -1,0 +1,34 @@
+# Maintainer: OWNER
+pkgname=coolercontrol-corsair-one-i600
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="CoolerControl plugin for the Corsair ONE i600: stops the fans running at full speed on Linux"
+arch=('x86_64')
+url="https://github.com/OWNER/coolercontrol-corsair-one-i600"
+license=('GPL-3.0-or-later')
+depends=('coolercontrol' 'gcc-libs' 'glibc')
+optdepends=('nvidia-utils: GPU temperature with the proprietary NVIDIA driver')
+makedepends=('cargo' 'protobuf')
+install=coolercontrol-corsair-one-i600.install
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  make DESTDIR="$pkgdir" install
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 PROTOCOL.md "$pkgdir/usr/share/doc/$pkgname/PROTOCOL.md"
+}

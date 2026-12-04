@@ -1,0 +1,11 @@
+# CoolerControl device service plugin manifest.
+# Installed at /var/lib/coolercontrol/plugins/corsair-one-i600/manifest.toml
+id = "corsair-one-i600"
+type = "device"
+description = "Corsair ONE i600 cooling controller: feeds CPU/GPU temperatures so its firmware fan curve runs instead of full speed"
+version = "0.1.0"
+url = "https://github.com/OWNER/coolercontrol-corsair-one-i600"
+executable = "corsair-one-i600"
+address = "/tmp/corsair-one-i600.sock"
+# Root is needed to open the controller's /dev/hidraw node.
+privileged = true

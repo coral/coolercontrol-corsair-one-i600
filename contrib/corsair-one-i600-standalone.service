@@ -1,0 +1,17 @@
+# Use this ONLY if you don't run CoolerControl. It feeds the controller without
+# CoolerControl. Don't run it alongside the CoolerControl plugin.
+#
+#   sudo install -Dm755 target/release/corsair-one-i600 /usr/local/bin/corsair-one-i600
+#   sudo install -Dm644 contrib/corsair-one-i600-standalone.service /etc/systemd/system/
+#   sudo systemctl enable --now corsair-one-i600-standalone
+[Unit]
+Description=Corsair ONE i600 cooling controller temperature feed (standalone)
+After=multi-user.target
+
+[Service]
+ExecStart=/usr/local/bin/corsair-one-i600 --feed-only
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
